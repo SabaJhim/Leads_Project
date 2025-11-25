@@ -1,0 +1,15 @@
+# Maven
+target/
+!.mvn/wrapper/maven-wrapper.jar
+
+# IDE
+.idea/
+*.iml
+.vscode/
+*.class
+*.log
+
+# Uploads directory (user-uploaded images)
+uploads/
+!uploads/.gitkeep
+

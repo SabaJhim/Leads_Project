@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Online Storefront</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>🛍️ Online Storefront</h1>
+            <nav>
+                <button id="viewProductsBtn" class="nav-btn active">Products</button>
+                <button id="addProductBtn" class="nav-btn">Add Product</button>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <!-- Product Listing View -->
+        <section id="productsView" class="view active">
+            <div class="filters">
+                <h2>Products</h2>
+                <div class="filter-controls">
+                    <select id="categoryFilter" class="category-select">
+                        <option value="">All Categories</option>
+                    </select>
+                    <button id="refreshBtn" class="btn btn-secondary">Refresh</button>
+                </div>
+            </div>
+            
+            <div id="productsGrid" class="products-grid">
+                <!-- Products will be loaded here -->
+            </div>
+        </section>
+
+        <!-- Product Details Modal -->
+        <div id="productModal" class="modal">
+            <div class="modal-content">
+                <span class="close">&times;</span>
+                <div id="productDetails">
+                    <!-- Product details will be loaded here -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Add Product View -->
+        <section id="addProductView" class="view">
+            <h2>Add New Product</h2>
+            <form id="addProductForm" class="product-form">
+                <input type="hidden" id="productId">
+                
+                <div class="form-group">
+                    <label for="title">Title *</label>
+                    <input type="text" id="title" name="title" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="price">Price *</label>
+                    <input type="number" id="price" name="price" step="0.01" min="0" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="description">Description *</label>
+                    <textarea id="description" name="description" rows="4" required></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="category">Category *</label>
+                    <select id="category" name="category" required>
+                        <option value="">Select a category</option>
+                        <option value="men's clothing">Men's Clothing</option>
+                        <option value="women's clothing">Women's Clothing</option>
+                        <option value="electronics">Electronics</option>
+                        <option value="jewelery">Jewelry</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="imageFile">Product Image (Optional)</label>
+                    <input type="file" id="imageFile" name="imageFile" accept="image/jpeg,image/jpg,image/png,image/gif,image/webp"
+                           onchange="handleFileSelect(this)">
+                    <div id="imagePreview" class="image-preview" style="display: none;">
+                        <p><strong>Preview:</strong></p>
+                        <img id="previewImg" src="" alt="Preview">
+                        <button type="button" class="btn btn-secondary btn-sm" onclick="clearImagePreview()" style="margin-top: 0.5rem;">Remove Image</button>
+                    </div>
+                    <small class="form-help">
+                        <strong>Accepted formats:</strong> JPG, JPEG, PNG, GIF, WEBP
+                        <br><strong>Max file size:</strong> 5MB
+                        <br>Select an image file from your computer to upload (optional).
+                    </small>
+                    <input type="hidden" id="image" name="image">
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary" id="addSubmitBtn">Add Product</button>
+                    <button type="button" class="btn btn-secondary" id="addCancelBtn">Cancel</button>
+                </div>
+            </form>
+        </section>
+
+        <!-- Update Product View -->
+        <section id="updateProductView" class="view">
+            <h2 id="updateFormTitle">Update Product</h2>
+            <form id="updateProductForm" class="product-form">
+                <input type="hidden" id="updateProductId">
+                
+                <div class="form-group">
+                    <label for="updateTitle">Title *</label>
+                    <input type="text" id="updateTitle" name="title" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="updatePrice">Price *</label>
+                    <input type="number" id="updatePrice" name="price" step="0.01" min="0" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="updateDescription">Description *</label>
+                    <textarea id="updateDescription" name="description" rows="4" required></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="updateCategory">Category *</label>
+                    <select id="updateCategory" name="category" required>
+                        <option value="">Select a category</option>
+                        <option value="men's clothing">Men's Clothing</option>
+                        <option value="women's clothing">Women's Clothing</option>
+                        <option value="electronics">Electronics</option>
+                        <option value="jewelery">Jewelry</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="updateImageFile">Product Image (Optional)</label>
+                    <input type="file" id="updateImageFile" name="imageFile" accept="image/jpeg,image/jpg,image/png,image/gif,image/webp"
+                           onchange="handleUpdateFileSelect(this)">
+                    <div id="updateImagePreview" class="image-preview" style="display: none;">
+                        <p><strong>Preview:</strong></p>
+                        <img id="updatePreviewImg" src="" alt="Preview">
+                        <button type="button" class="btn btn-secondary btn-sm" onclick="clearUpdateImagePreview()" style="margin-top: 0.5rem;">Remove Image</button>
+                    </div>
+                    <small class="form-help">
+                        <strong>Accepted formats:</strong> JPG, JPEG, PNG, GIF, WEBP
+                        <br><strong>Max file size:</strong> 5MB
+                        <br>Select an image file from your computer to upload (optional).
+                    </small>
+                    <input type="hidden" id="updateImage" name="image">
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary" id="updateSubmitBtn">Update Product</button>
+                    <button type="button" class="btn btn-secondary" id="updateCancelBtn">Cancel</button>
+                </div>
+            </form>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 Online Storefront. Powered by FakeStore API</p>
+        </div>
+    </footer>
+
+    <script src="/js/app.js"></script>
+</body>
+</html>
+
